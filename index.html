@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drip — Brewing gear and fresh beans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="promo">Free shipping on orders over $75</div>
+
+  <header class="nav">
+    <a href="#top" class="logo">drip<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#why">Why Drip</a>
+      <a href="#news">Newsletter</a>
+    </nav>
+    <button class="cart-btn" id="openCart" aria-label="Open cart">
+      Cart <span class="count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Better coffee starts on your counter.</h1>
+        <p>Brewers, grinders, kettles and small-batch beans, picked by people who weigh their water.</p>
+        <div class="hero-actions">
+          <a href="#shop" class="btn btn-primary">Shop all gear</a>
+          <a href="#why" class="btn btn-ghost">How we choose</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 300 340">
+          <rect x="40" y="290" width="220" height="14" rx="7" fill="#14213D"/>
+          <path d="M80 230h140l-12 60H92z" fill="#F5A623"/>
+          <path d="M70 90h160l-30 120h-100z" fill="#fff" stroke="#14213D" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M90 90h120l-6 28H96z" fill="#14213D" opacity=".12"/>
+          <rect x="60" y="76" width="180" height="14" rx="7" fill="#14213D"/>
+          <path d="M232 100q50 10 40 50" fill="none" stroke="#14213D" stroke-width="8" stroke-linecap="round"/>
+          <circle class="drop d1" cx="150" cy="214" r="5" fill="#6b3f1d"/>
+          <circle class="drop d2" cx="150" cy="214" r="5" fill="#6b3f1d"/>
+          <circle class="drop d3" cx="150" cy="214" r="5" fill="#6b3f1d"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="shop" id="shop">
+      <div class="section-head">
+        <h2>The counter</h2>
+        <p id="resultCount"></p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+        <div class="tools-right">
+          <input type="search" id="search" placeholder="Search gear and beans" aria-label="Search products">
+          <select id="sort" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="rating">Top rated</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="why" id="why">
+      <h2>Fewer products, tested harder.</h2>
+      <div class="why-grid">
+        <article><h3>Brewed 20 times first</h3><p>Every item gets used daily for a month before it earns a spot on this page.</p></article>
+        <article><h3>Roasted this week</h3><p>Beans ship within five days of roasting, with the roast date on the bag.</p></article>
+        <article><h3>Fixable, not disposable</h3><p>Spare parts for every grinder and kettle we sell, kept in stock for years.</p></article>
+      </div>
+    </section>
+
+    <section class="news" id="news">
+      <h2>One email a month. Just coffee.</h2>
+      <form id="newsForm" novalidate>
+        <input type="email" id="email" placeholder="you@example.com" aria-label="Email address" required>
+        <button class="btn btn-primary" type="submit">Join the list</button>
+      </form>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <span class="logo">drip<span>.</span></span>
+    <small>© 2026 Drip Coffee Supply. A demo store, no real orders are placed.</small>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Your cart</h2>
+      <button id="closeCart" class="icon-btn" aria-label="Close cart">✕</button>
+    </div>
+    <div class="ship">
+      <p id="shipText"></p>
+      <div class="bar"><div id="shipBar"></div></div>
+    </div>
+    <ul class="cart-list" id="cartList"></ul>
+    <div class="drawer-foot">
+      <div class="row"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+      <button class="btn btn-primary full" id="checkout">Check out</button>
+      <button class="link-btn" id="clearCart">Empty cart</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
